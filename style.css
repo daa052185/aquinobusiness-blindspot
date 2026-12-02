@@ -1,0 +1,1248 @@
+
+/* ==========================================
+   BUSINESS BLINDSPOT
+   By the Aquino Family
+
+   Foresight. Stability. Prosperity.
+
+   Visual Design System
+   Version 1.1 | 2026
+========================================== */
+
+/* COLOR PALETTE */
+
+:root {
+
+  --primary: #214e40;
+  --primary-dark: #16392e;
+  --accent: #a6d5b5;
+
+  --background: #f3f5f4;
+  --white: #ffffff;
+
+  --text: #26332d;
+  --muted: #62736a;
+  --border: #dce3df;
+
+  --success: #28764b;
+  --danger: #b43c3c;
+  --warning: #94671b;
+
+  --radius: 14px;
+
+}
+
+/* GLOBAL STYLES */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+
+  margin: 0;
+
+  background: var(--background);
+
+  color: var(--text);
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+
+}
+
+/* HEADER */
+
+header {
+
+  background: var(--primary-dark);
+
+  color: var(--white);
+
+  padding: 26px max(5%, calc((100% - 1180px) / 2));
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 25px;
+
+  flex-wrap: wrap;
+
+  border-bottom: 3px solid var(--accent);
+
+}
+
+/* BRANDING */
+
+.brand-container {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+}
+
+.logo {
+
+  width: 78px;
+
+  height: 78px;
+
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+
+}
+
+.logo:hover {
+
+  transform: scale(1.05);
+
+}
+
+.brand {
+
+  font-size: 28px;
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
+
+  line-height: 1.3;
+
+}
+
+.brand small {
+
+  display: block;
+
+  font-size: 11px;
+
+  font-weight: 400;
+
+  color: #dce3df;
+
+  letter-spacing: 0;
+
+  margin-top: 6px;
+
+}
+
+.brand .family {
+
+  color: var(--accent);
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 3px;
+
+  margin-top: 5px;
+
+}
+
+.brand .motto {
+
+  font-size: 12px;
+
+  font-weight: 400;
+
+  color: #c6d9ce;
+
+}
+
+/* NAVIGATION */
+
+nav {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 22px;
+
+}
+
+nav a {
+
+  color: var(--white);
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  transition: color 0.2s;
+
+}
+
+nav a:hover {
+
+  color: var(--accent);
+
+}
+
+/* MAIN CONTENT */
+
+main {
+
+  max-width: 1220px;
+
+  margin: auto;
+
+  padding: 40px 20px;
+
+}
+
+.intro {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+
+}
+
+h1 {
+
+  font-size: clamp(28px, 4vw, 42px);
+
+  letter-spacing: -1.5px;
+
+  line-height: 1.15;
+
+  margin: 8px 0;
+
+  font-weight: 700;
+
+  color: var(--primary-dark);
+
+}
+
+h2 {
+
+  font-size: 23px;
+
+  font-weight: 700;
+
+  letter-spacing: -0.5px;
+
+  margin: 0 0 8px;
+
+  color: var(--primary);
+
+}
+
+h3 {
+
+  font-size: 15px;
+
+  color: var(--primary);
+
+  margin: 0 0 12px;
+
+}
+
+p {
+
+  color: var(--muted);
+
+  margin: 5px 0 18px;
+
+}
+
+.eyebrow,
+small {
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.3px;
+
+  color: var(--muted);
+
+}
+
+/* FORM LAYOUT */
+
+.settings,
+.fields {
+
+  display: flex;
+
+  gap: 15px;
+
+  flex-wrap: wrap;
+
+  align-items: end;
+
+}
+
+.settings {
+
+  margin: 15px 0 25px;
+
+}
+
+.fields label,
+.settings label {
+
+  flex: 1 1 180px;
+
+}
+
+label {
+
+  display: block;
+
+  font-weight: 600;
+
+  font-size: 13px;
+
+}
+
+/* INPUT FIELDS */
+
+input,
+select {
+
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 12px;
+
+  margin-top: 6px;
+
+  border: 1px solid #b9c7bd;
+
+  border-radius: 8px;
+
+  background: var(--white);
+
+  color: var(--text);
+
+  font: inherit;
+
+  transition: border-color 0.2s;
+
+}
+
+input:focus,
+select:focus {
+
+  border-color: var(--primary);
+
+}
+
+input::placeholder {
+
+  color: #77857c;
+
+}
+
+input:invalid:not(:placeholder-shown) {
+
+  border-color: var(--danger);
+
+}
+
+/* BUTTONS */
+
+button,
+.button {
+
+  display: inline-block;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  background: var(--primary);
+
+  color: var(--white);
+
+  padding: 12px 18px;
+
+  font: 600 13px "DM Sans", Arial, sans-serif;
+
+  cursor: pointer;
+
+  text-align: center;
+
+  transition: background 0.2s;
+
+}
+
+button:hover,
+.button:hover {
+
+  background: var(--primary-dark);
+
+}
+
+:focus-visible {
+
+  outline: 3px solid #629b78;
+
+  outline-offset: 3px;
+
+}
+
+.secondary {
+
+  background: #e4ece7;
+
+  color: var(--primary);
+
+}
+
+.secondary:hover {
+
+  background: #d3e2d8;
+
+}
+
+.danger-button {
+
+  background: #f8e9e9;
+
+  color: var(--danger);
+
+}
+
+.danger-button:hover {
+
+  background: #efd3d3;
+
+}
+
+.button input[type="file"] {
+
+  max-width: 210px;
+
+  font-size: 11px;
+
+  padding: 5px;
+
+  color: var(--text);
+
+}
+
+/* DASHBOARD METRICS */
+
+.metrics {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+
+  margin-bottom: 24px;
+
+}
+
+.metrics article,
+.panel {
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  padding: 24px;
+
+  box-shadow: 0 3px 12px rgba(22, 57, 46, 0.04);
+
+}
+
+.metrics article {
+
+  border-top: 3px solid var(--accent);
+
+}
+
+.metrics strong {
+
+  display: block;
+
+  font-size: clamp(22px, 3vw, 34px);
+
+  letter-spacing: -1px;
+
+  margin: 10px 0;
+
+  overflow-wrap: anywhere;
+
+  color: var(--primary);
+
+}
+
+.metrics span {
+
+  font-size: 12px;
+
+  color: var(--muted);
+
+}
+
+/* FEATURED HEALTH SCORE CARD */
+
+.metrics .featured {
+
+  background: var(--primary);
+
+  border-color: var(--primary);
+
+}
+
+.metrics .featured small {
+
+  color: var(--accent);
+
+}
+
+.metrics .featured strong {
+
+  color: var(--white);
+
+}
+
+.metrics .featured span {
+
+  color: #dce3df;
+
+}
+
+/* HEALTH SCORE PROGRESS BAR */
+
+.score-track {
+
+  height: 7px;
+
+  background: rgba(255, 255, 255, 0.18);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  margin-bottom: 10px;
+
+}
+
+.score-bar {
+
+  width: 0;
+
+  height: 100%;
+
+  background: var(--accent);
+
+  border-radius: 20px;
+
+  transition: width 0.4s ease;
+
+}
+
+/* CONTENT PANELS */
+
+.panel {
+
+  margin-bottom: 24px;
+
+  scroll-margin-top: 20px;
+
+}
+
+/* ALERT SYSTEM */
+
+.alert {
+
+  padding: 14px 16px;
+
+  border-left: 4px solid var(--warning);
+
+  background: #fff8e9;
+
+  color: #77551c;
+
+  margin: 9px 0;
+
+  border-radius: 6px;
+
+  font-size: 14px;
+
+}
+
+.alert.critical {
+
+  border-color: var(--danger);
+
+  background: #fff0ef;
+
+  color: #912e2e;
+
+}
+
+.alert.good {
+
+  border-color: var(--success);
+
+  background: #edf5ef;
+
+  color: var(--success);
+
+}
+
+.alert.info {
+
+  border-color: #82968a;
+
+  background: #f0f4f1;
+
+  color: var(--muted);
+
+}
+
+/* FINANCIAL SUMMARY */
+
+.summary {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  border-top: 1px solid var(--border);
+
+  margin-top: 22px;
+
+  padding-top: 16px;
+
+  font-weight: 600;
+
+}
+
+.summary strong {
+
+  color: var(--primary);
+
+}
+
+/* CASH ALLOCATION CHART */
+
+.allocation {
+
+  margin-top: 25px;
+
+  padding: 20px;
+
+  border-radius: 10px;
+
+  background: #f5f8f6;
+
+}
+
+.allocation-track {
+
+  display: flex;
+
+  height: 20px;
+
+  background: #dce3df;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+}
+
+#committedBar {
+
+  width: 0;
+
+  background: var(--primary);
+
+  transition: width 0.4s ease;
+
+}
+
+#availableBar {
+
+  width: 0;
+
+  background: var(--accent);
+
+  transition: width 0.4s ease;
+
+}
+
+.legend {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  margin-top: 12px;
+
+  font-size: 12px;
+
+  color: var(--muted);
+
+}
+
+.legend span {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+}
+
+.legend-dot {
+
+  width: 10px;
+
+  height: 10px;
+
+  border-radius: 3px;
+
+  display: inline-block;
+
+}
+
+.committed-dot {
+
+  background: var(--primary);
+
+}
+
+.available-dot {
+
+  background: var(--accent);
+
+}
+
+#allocationMessage {
+
+  font-size: 12px;
+
+  margin: 12px 0 0;
+
+}
+
+/* INVOICE SUMMARY */
+
+.invoice-summary {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 15px;
+
+  margin-top: 24px;
+
+}
+
+.invoice-summary div {
+
+  background: #f3f7f4;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  padding: 16px;
+
+}
+
+.invoice-summary strong {
+
+  display: block;
+
+  font-size: 24px;
+
+  color: var(--primary);
+
+  margin-top: 5px;
+
+  overflow-wrap: anywhere;
+
+}
+
+#totalOverdue {
+
+  color: var(--danger);
+
+}
+
+/* TABLES */
+
+.tablewrap {
+
+  overflow-x: auto;
+
+  margin-top: 20px;
+
+}
+
+table {
+
+  border-collapse: collapse;
+
+  width: 100%;
+
+  font-size: 13px;
+
+  text-align: left;
+
+}
+
+th,
+td {
+
+  padding: 13px 10px;
+
+  border-bottom: 1px solid var(--border);
+
+  white-space: nowrap;
+
+}
+
+th {
+
+  color: var(--primary);
+
+  background: #edf3ec;
+
+  font-weight: 700;
+
+}
+
+td button {
+
+  padding: 7px 10px;
+
+  margin-right: 5px;
+
+}
+
+tbody tr:hover {
+
+  background: #f3f7f4;
+
+}
+
+.empty-row {
+
+  text-align: center;
+
+  color: var(--muted);
+
+  padding: 25px;
+
+}
+
+/* STATUS COLORS */
+
+.status-good {
+
+  color: var(--success);
+
+  font-weight: 600;
+
+}
+
+.status-warning {
+
+  color: var(--warning);
+
+  font-weight: 600;
+
+}
+
+.status-danger {
+
+  color: var(--danger);
+
+  font-weight: 600;
+
+}
+
+.positive-value {
+
+  color: var(--success) !important;
+
+}
+
+.negative-value {
+
+  color: var(--danger) !important;
+
+}
+
+/* DATA MANAGEMENT */
+
+.actions {
+
+  display: flex;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+
+  align-items: start;
+
+}
+
+#message {
+
+  margin-top: 15px;
+
+  font-size: 13px;
+
+}
+
+/* FOOTER */
+
+footer {
+
+  text-align: center;
+
+  background: var(--primary-dark);
+
+  color: var(--white);
+
+  padding: 45px 20px;
+
+  border-top: 3px solid var(--accent);
+
+}
+
+.footer-brand {
+
+  font-size: 27px;
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
+
+}
+
+.footer-family {
+
+  color: var(--accent);
+
+  font-size: 10px;
+
+  letter-spacing: 4px;
+
+  margin: 5px 0 15px;
+
+}
+
+.footer-motto {
+
+  color: var(--accent);
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+}
+
+.footer-divider {
+
+  width: 80px;
+
+  height: 1px;
+
+  background: #507467;
+
+  margin: 20px auto;
+
+}
+
+footer p {
+
+  color: #dce3df;
+
+  font-size: 12px;
+
+  margin: 7px 0;
+
+}
+
+footer small {
+
+  display: block;
+
+  max-width: 600px;
+
+  margin: 20px auto 0;
+
+  font-size: 10px;
+
+  color: #b9c7bd;
+
+  font-weight: 400;
+
+  letter-spacing: 0;
+
+}
+
+/* TABLET AND MOBILE RESPONSIVENESS */
+
+@media (max-width: 760px) {
+
+  .metrics {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+  .panel {
+
+    padding: 18px;
+
+  }
+
+  header {
+
+    padding: 22px 20px;
+
+  }
+
+  .brand {
+
+    font-size: 22px;
+
+  }
+
+  .brand .family {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+  }
+
+  .logo {
+
+    width: 58px;
+
+    height: 58px;
+
+  }
+
+  nav {
+
+    gap: 16px;
+
+  }
+
+  main {
+
+    padding: 25px 15px;
+
+  }
+
+  .invoice-summary {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 420px) {
+
+  .metrics {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .brand-container {
+
+    gap: 10px;
+
+  }
+
+  .brand {
+
+    font-size: 20px;
+
+  }
+
+  .logo {
+
+    width: 48px;
+
+    height: 48px;
+
+  }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+
+    scroll-behavior: auto;
+
+  }
+
+  * {
+
+    transition: none !important;
+
+  }
+
+}
+
+/* PRINT REPORT */
+
+@media print {
+
+  body {
+
+    background: white;
+
+    color: black;
+
+  }
+
+  nav,
+  button,
+  .button,
+  form,
+  .actions,
+  #settings {
+
+    display: none !important;
+
+  }
+
+  header,
+  footer {
+
+    background: white;
+
+    color: black;
+
+    border-color: #cccccc;
+
+  }
+
+  .logo {
+
+    background: var(--primary-dark);
+
+    border-radius: 50%;
+
+    print-color-adjust: exact;
+
+  }
+
+  .brand small,
+  .brand .family,
+  footer p,
+  footer small,
+  .footer-family {
+
+    color: black;
+
+  }
+
+  .metrics article,
+  .panel {
+
+    box-shadow: none;
+
+  }
+
+  .metrics article {
+
+    break-inside: avoid;
+
+  }
+
+  .metrics .featured {
+
+    background: white;
+
+    border: 1px solid #cccccc;
+
+  }
+
+  .metrics .featured strong,
+  .metrics .featured small,
+  .metrics .featured span {
+
+    color: black;
+
+  }
+
+  .allocation-track,
+  .alert {
+
+    print-color-adjust: exact;
+
+  }
+
+  .tablewrap {
+
+    overflow: visible;
+
+  }
+
+  th,
+  td {
+
+    white-space: normal;
+
+  }
+
+  tr {
+
+    break-inside: avoid;
+
+  }
+
+}
+
