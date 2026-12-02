@@ -1,1 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Business Blindspot by the Aquino Family.
+        Small business intelligence and operational risk management.">
+
+  <title>Business Blindspot | By the Aquino Family</title>
+
+  <!-- GOOGLE FONTS -->
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <!-- STYLESHEET -->
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JAVASCRIPT -->
+
+  <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- HEADER AND BRANDING -->
+
+  <header>
+
+    <div class="brand-container">
+
+      <!-- AQUINO FAMILY PROSPERITY EMBLEM -->
+
+      <svg class="logo"
+           viewBox="0 0 120 120"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img"
+           aria-label="Aquino Family Prosperity Emblem">
+
+        <circle cx="60" cy="60" r="53"
+                fill="none"
+                stroke="#a6d5b5"
+                stroke-width="2.5"/>
+
+        <circle cx="60" cy="60" r="46"
+                fill="none"
+                stroke="#a6d5b5"
+                stroke-width="1"/>
+
+        <g fill="none"
+           stroke="#a6d5b5"
+           stroke-width="2.6"
+           stroke-linejoin="miter">
+
+          <path d="M38 19 H82 V35 H72 V28
+                   H48 V35 H38 Z"/>
+
+          <path d="M38 19 H82 V35 H72 V28
+                   H48 V35 H38 Z"
+                transform="rotate(90 60 60)"/>
+
+          <path d="M38 19 H82 V35 H72 V28
+                   H48 V35 H38 Z"
+                transform="rotate(180 60 60)"/>
+
+          <path d="M38 19 H82 V35 H72 V28
+                   H48 V35 H38 Z"
+                transform="rotate(270 60 60)"/>
+
+          <path d="M38 38 H82 V82 H38 Z"/>
+
+        </g>
+
+        <path d="M44 73 L55 62 L64 67 L76 48
+                 M65 48 H76 V59"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="3.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+      </svg>
+
+      <div class="brand">
+
+        Business Blindspot
+
+        <small class="family">
+          BY THE AQUINO FAMILY
+        </small>
+
+        <small class="motto">
+          Foresight. Stability. Prosperity.
+        </small>
+
+      </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+      <a href="#dashboard">Overview</a>
+
+      <a href="#finances">Finances</a>
+
+      <a href="#deadlines">Compliance</a>
+
+      <a href="#invoices">Invoices</a>
+
+      <a href="#settings">Settings</a>
+
+    </nav>
+
+  </header>
+
+  <!-- MAIN APPLICATION -->
+
+  <main id="dashboard">
+
+    <!-- DASHBOARD INTRODUCTION -->
+
+    <section class="intro">
+
+      <div>
+
+        <p class="eyebrow">
+          SMALL BUSINESS INTELLIGENCE / OVERVIEW
+        </p>
+
+        <h1>Business Health Dashboard</h1>
+
+        <p>
+          Know what could go wrong before it does.
+          Monitor your financial commitments,
+          operational deadlines and potential risks.
+        </p>
+
+      </div>
+
+      <div class="actions">
+
+        <button id="demo" type="button">
+          Load Sample Data
+        </button>
+
+        <button id="print"
+                type="button"
+                class="secondary">
+          Print Report
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- BUSINESS INFORMATION -->
+
+    <section class="settings">
+
+      <label>
+
+        Business Name
+
+        <input id="business"
+               type="text"
+               placeholder="Enter your business name">
+
+      </label>
+
+      <label>
+
+        Planning Horizon
+
+        <select id="horizon">
+
+          <option value="7">Next 7 days</option>
+
+          <option value="14">Next 14 days</option>
+
+          <option value="30">Next 30 days</option>
+
+        </select>
+
+      </label>
+
+    </section>
+
+    <!-- DASHBOARD METRICS -->
+
+    <section class="metrics">
+
+      <article class="featured">
+
+        <small>BUSINESS HEALTH SCORE</small>
+
+        <strong id="score">—</strong>
+
+        <div class="score-track">
+
+          <div id="scoreBar"
+               class="score-bar">
+          </div>
+
+        </div>
+
+        <span id="status">
+          Awaiting information
+        </span>
+
+      </article>
+
+      <article>
+
+        <small>CURRENT CASH</small>
+
+        <strong id="cash">—</strong>
+
+        <span>Reported bank balance</span>
+
+      </article>
+
+      <article>
+
+        <small>UNCOMMITTED CASH</small>
+
+        <strong id="available">—</strong>
+
+        <span>After entered commitments</span>
+
+      </article>
+
+      <article>
+
+        <small>ACTIVE WARNINGS</small>
+
+        <strong id="count">0</strong>
+
+        <span>Items requiring attention</span>
+
+      </article>
+
+    </section>
+
+    <!-- EARLY WARNING CENTER -->
+
+    <section class="panel">
+
+      <p class="eyebrow">
+        EARLY WARNING SYSTEM
+      </p>
+
+      <h2>Attention Center</h2>
+
+      <p>
+        Potential risks identified from your
+        business information.
+      </p>
+
+      <div id="alerts" aria-live="polite"></div>
+
+    </section>
+
+    <!-- FINANCIAL INTELLIGENCE -->
+
+    <section class="panel" id="finances">
+
+      <p class="eyebrow">
+        FINANCIAL INTELLIGENCE
+      </p>
+
+      <h2>Cash &amp; Commitments</h2>
+
+      <p>
+        Enter your financial obligations for the selected
+        planning period. Enter zero where applicable.
+        Exclude invoices already recorded in the invoice
+        tracker to avoid double counting.
+      </p>
+
+      <div class="fields" id="financeFields"></div>
+
+      <div class="summary">
+
+        <span>Total Committed Funds</span>
+
+        <strong id="committed">—</strong>
+
+      </div>
+
+      <!-- CASH ALLOCATION VISUALIZATION -->
+
+      <div class="allocation">
+
+        <h3>Cash Allocation</h3>
+
+        <div class="allocation-track">
+
+          <div id="committedBar"></div>
+
+          <div id="availableBar"></div>
+
+        </div>
+
+        <div class="legend">
+
+          <span>
+            <i class="legend-dot committed-dot"></i>
+            Committed funds
+          </span>
+
+          <span>
+            <i class="legend-dot available-dot"></i>
+            Uncommitted cash
+          </span>
+
+        </div>
+
+        <p id="allocationMessage"></p>
+
+      </div>
+
+    </section>
+
+    <!-- COMPLIANCE TRACKER -->
+
+    <section class="panel" id="deadlines">
+
+      <p class="eyebrow">
+        OPERATIONAL COMPLIANCE
+      </p>
+
+      <h2>Compliance &amp; Renewals</h2>
+
+      <p>
+        Monitor licenses, insurance policies, tax deadlines,
+        certifications and important business responsibilities.
+      </p>
+
+      <form id="deadlineForm" class="fields">
+
+        <label>
+
+          Item
+
+          <input name="name"
+                 required
+                 placeholder="Business license">
+
+        </label>
+
+        <label>
+
+          Category
+
+          <select name="category">
+
+            <option>Business License</option>
+
+            <option>Health Permit</option>
+
+            <option>Insurance</option>
+
+            <option>Tax</option>
+
+            <option>Maintenance</option>
+
+            <option>Certification</option>
+
+            <option>Lease</option>
+
+            <option>Other</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          Due Date
+
+          <input type="date"
+                 name="date"
+                 required>
+
+        </label>
+
+        <button type="submit">
+          Add Deadline
+        </button>
+
+      </form>
+
+      <div class="tablewrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Item</th>
+
+              <th>Category</th>
+
+              <th>Due Date</th>
+
+              <th>Status</th>
+
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="deadlineRows"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- INVOICE MANAGEMENT -->
+
+    <section class="panel" id="invoices">
+
+      <p class="eyebrow">
+        ACCOUNTS PAYABLE
+      </p>
+
+      <h2>Vendor Invoice Tracker</h2>
+
+      <p>
+        Monitor unpaid invoices, upcoming payments
+        and potential duplicate invoices.
+        Unpaid invoices due within the selected planning
+        horizon are automatically included in cash commitments.
+      </p>
+
+      <form id="invoiceForm" class="fields">
+
+        <label>
+
+          Vendor Name
+
+          <input name="vendor"
+                 required
+                 placeholder="Vendor name">
+
+        </label>
+
+        <label>
+
+          Invoice Number
+
+          <input name="number"
+                 required
+                 placeholder="INV-001">
+
+        </label>
+
+        <label>
+
+          Amount ($)
+
+          <input name="amount"
+                 type="number"
+                 min="0.01"
+                 step="0.01"
+                 required
+                 placeholder="0.00">
+
+        </label>
+
+        <label>
+
+          Due Date
+
+          <input name="date"
+                 type="date"
+                 required>
+
+        </label>
+
+        <button type="submit">
+          Add Invoice
+        </button>
+
+      </form>
+
+      <div class="invoice-summary">
+
+        <div>
+
+          <small>TOTAL UNPAID INVOICES</small>
+
+          <strong id="totalUnpaid">$0.00</strong>
+
+        </div>
+
+        <div>
+
+          <small>OVERDUE INVOICES</small>
+
+          <strong id="totalOverdue">$0.00</strong>
+
+        </div>
+
+        <div>
+
+          <small>TOTAL MARKED PAID</small>
+
+          <strong id="totalPaid">$0.00</strong>
+
+        </div>
+
+      </div>
+
+      <div class="tablewrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Vendor</th>
+
+              <th>Invoice #</th>
+
+              <th>Amount</th>
+
+              <th>Due Date</th>
+
+              <th>Status</th>
+
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="invoiceRows"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- APPLICATION SETTINGS -->
+
+    <section class="panel" id="settings">
+
+      <p class="eyebrow">
+        APPLICATION SETTINGS
+      </p>
+
+      <h2>Data Management</h2>
+
+      <p>
+        Your information is stored locally in your browser.
+        Export your information regularly to maintain a backup.
+        Do not enter confidential financial information
+        when demonstrating this application publicly.
+      </p>
+
+      <div class="actions">
+
+        <button id="export" type="button">
+          Export Data
+        </button>
+
+        <label class="button import-button">
+
+          Import Data
+
+          <input id="import"
+                 type="file"
+                 accept=".json,application/json">
+
+        </label>
+
+        <button id="reset"
+                type="button"
+                class="danger-button">
+          Clear All Data
+        </button>
+
+      </div>
+
+      <p id="message" role="status"></p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-brand">
+      Business Blindspot
+    </div>
+
+    <div class="footer-family">
+      BY THE AQUINO FAMILY
+    </div>
+
+    <p class="footer-motto">
+      Foresight. Stability. Prosperity.
+    </p>
+
+    <div class="footer-divider"></div>
+
+    <p>
+      Small Business Intelligence &amp; Risk Management
+    </p>
+
+    <p>
+      &copy; 2026 Danilo Aquino. All rights reserved.
+    </p>
+
+    <p>
+      Version 1.1 | Designed for independent businesses.
+    </p>
+
+    <small>
+      Portfolio prototype. Business health scores are
+      illustrative and based on user-entered information.
+      This application does not provide professional
+      accounting, financial or legal advice.
+    </small>
+
+  </footer>
+
+</body>
+
+</html>
